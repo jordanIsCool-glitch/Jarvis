@@ -102,6 +102,24 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
 .wave i{width:5px;height:14px;border-radius:99px;background:#38bdf8;box-shadow:0 0 8px #38bdf8}
 .wave.live i{animation:waveBar .7s ease-in-out infinite}
 .wave.live i:nth-child(2){animation-delay:.1s}.wave.live i:nth-child(3){animation-delay:.2s}.wave.live i:nth-child(4){animation-delay:.3s}.wave.live i:nth-child(5){animation-delay:.15s}.wave.live i:nth-child(6){animation-delay:.25s}.wave.live i:nth-child(7){animation-delay:.05s}
+.sysTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sysTabs button{flex:1 1 30%;min-width:110px;padding:10px 8px;border-radius:12px;border:2px solid var(--border);background:var(--surface2);color:var(--text);font-size:.95rem}
+.sysTabs button.active{border-color:var(--accent);background:var(--accent);color:#fff;box-shadow:0 0 14px rgba(56,189,248,.45)}
+.sysPanel{display:none}
+.sysPanel.active{display:block;animation:fadeUp .3s ease both}
+.sysPanel h3{margin-bottom:8px}
+.sysPanel p{color:var(--muted);line-height:1.5;margin-bottom:10px}
+.sysPanel .note{font-size:.85rem;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:10px}
+#eyeVideo{width:100%;max-height:320px;border-radius:12px;background:#000;display:none}
+#eyePreview{width:100%;max-height:320px;border-radius:12px;display:none;object-fit:cover}
+.actionGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.actionGrid button{padding:14px 8px;font-size:.95rem}
+.allowBox{display:none;background:#fef3c7;color:#111827;border-radius:12px;padding:14px;margin-top:12px;font-weight:600}
+html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
+.allowBox .rowBtns{display:flex;gap:8px;margin-top:10px}
+.allowBox .rowBtns button{flex:1}
+.briefBox{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+.briefBox h4{margin-bottom:6px;color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:860px){.hud{grid-template-columns:1fr}.coreWrap{width:160px;height:160px}#chatBox{height:300px}}
 @media(max-width:520px){header h1{font-size:1.5rem}#chatBox{height:280px}.pers button{flex:1 1 45%}main{padding:12px}}
@@ -172,6 +190,95 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
 <div class="sugg" id="suggRow"></div>
 </div>
 
+<div class="card" id="fiveSystems">
+<h2>🌟 Five Systems — One Jarvis</h2>
+<p style="color:var(--muted);margin-bottom:12px">ChatGPT talks. Gemini sees. Muse books. Claude builds. Saner knows your day. Five AIs, one Jarvis.</p>
+<div class="sysTabs" role="tablist">
+<button class="active" onclick="showSystem('voice',this)">🎙️ Voice</button>
+<button onclick="showSystem('eyes',this)">👁️ Eyes</button>
+<button onclick="showSystem('hands',this)">🤲 Hands</button>
+<button onclick="showSystem('workshop',this)">🛠️ Workshop</button>
+<button onclick="showSystem('day',this)">🌅 Day</button>
+</div>
+
+<div class="sysPanel active" id="sys-voice">
+<h3>🎙️ Voice — ChatGPT-style</h3>
+<p>Jarvis talks, and you can cut him off mid-sentence — just like Tony does. Tap Interrupt, or speak while he is talking, and he stops and takes your new question.</p>
+<div class="row">
+<button onclick="startCall()">📞 Call Jarvis</button>
+<button class="secondary" onclick="interruptJarvis()">✋ Cut me off</button>
+<button class="secondary" onclick="voiceDemo()">▶️ Hear a demo line</button>
+</div>
+<p id="voiceStatus" style="margin-top:8px">Voice is ready, sir. Open a call, then interrupt me any time.</p>
+<div class="note">Voice uses your browser's speech — Jarvis speaks back, and listens when you tap 🎤 Talk in Call Mode. Speaking while Jarvis talks is barge-in: he stops at once.</div>
+</div>
+
+<div class="sysPanel" id="sys-eyes">
+<h3>👁️ Eyes — Gemini-style</h3>
+<p>Point your phone at something — a wobbly chair, a broken toy, anything — and Jarvis sees it and talks you through the fix.</p>
+<div class="row">
+<button onclick="openEyesCamera()">📷 Open camera</button>
+<button class="secondary" onclick="eyesSnapshot()">📸 Snapshot &amp; describe</button>
+<button class="secondary" onclick="stopEyesCamera()">⏹️ Close camera</button>
+</div>
+<video id="eyeVideo" autoplay playsinline muted></video>
+<canvas id="eyeCanvas" style="display:none"></canvas>
+<img id="eyePreview" alt="Eyes preview">
+<div class="row" style="margin-top:10px"><input type="file" id="eyeUpload" accept="image/*" onchange="eyesUpload(event)"></div>
+<div id="eyeResult" style="white-space:pre-wrap;line-height:1.5;margin-top:10px"></div>
+<h4 style="margin-top:14px">⚙️ Eyes settings — Gemini key</h4>
+<div class="row"><input id="geminiKey" type="password" placeholder="Paste your Gemini API key here"><button onclick="saveGeminiKey()">Save key</button><button class="secondary" onclick="clearGeminiKey()">Remove</button></div>
+<p id="eyeKeyStatus" style="color:var(--muted);font-size:.9rem"></p>
+<div class="note">Your Gemini key is saved ONLY in this browser (localStorage, on your device). It is never sent to GitHub or to Jarvis's page — it goes straight from your browser to Google's Gemini API, and only when you ask Eyes to describe something. Without a key, Eyes runs in demo mode and describes only the photo's size and brightness.</div>
+</div>
+
+<div class="sysPanel" id="sys-hands">
+<h3>🤲 Hands — Muse-style</h3>
+<p>Jarvis does the form-filling for you — then stops and asks: allow? Nothing is ever done without your say-so, sir.</p>
+<div class="actionGrid">
+<button onclick="openAction('flight')">✈️ Book a flight</button>
+<button onclick="openAction('table')">🍽️ Book a table</button>
+<button onclick="openAction('food')">🍔 Order food</button>
+</div>
+<div id="actionForm"></div>
+<div class="allowBox" id="allowBox">
+<div id="allowText"></div>
+<div class="rowBtns"><button onclick="allowAction()" style="background:#16a34a">✅ Allow</button><button onclick="cancelAction()" style="background:#dc2626">❌ Cancel</button></div>
+</div>
+<ul id="actionLog"></ul>
+<h4 style="margin-top:14px">Your other apps</h4>
+<div class="actionGrid">
+<button class="secondary" onclick="window.open('https://jordanIsCool-glitch.github.io/Cool-Games/','_blank')">🎮 Cool Games</button>
+<button class="secondary" onclick="window.open('https://jordanIsCool-glitch.github.io/BeatLab/','_blank')">🎵 BeatLab</button>
+<button class="secondary" onclick="window.open('https://jordanIsCool-glitch.github.io/GTA-6/','_blank')">🚗 GTA-6</button>
+<button class="secondary" onclick="window.open('https://jordanIsCool-glitch.github.io/Geometry-Dash/','_blank')">🟦 Geometry Dash</button>
+<button class="secondary" onclick="window.open('https://jordanIsCool-glitch.github.io/TikTok2.0/','_blank')">📱 TikTok2.0</button>
+</div>
+<div class="note">Hands is a demo in this page, sir — Jarvis fills the form and asks Allow, but a real booking needs the real booking site. Tap Allow and Jarvis logs it as requested.</div>
+</div>
+
+<div class="sysPanel" id="sys-workshop">
+<h3>🛠️ Workshop — Claude-style</h3>
+<p>Give Jarvis a task before bed, and wake up to a finished deck. Add a task to the overnight queue — Jarvis builds it into a downloadable deck/document, right here in the page.</p>
+<div class="row"><textarea id="wsTask" rows="2" placeholder="Task, e.g. make a deck about space"></textarea></div>
+<div class="row"><input id="wsDue" type="time" style="max-width:150px"><input type="file" id="wsFile" accept=".txt,.md,.csv,.json"></div>
+<div class="row"><button onclick="addWorkshopTask()">🌙 Add to overnight queue</button></div>
+<ul id="wsQueue"></ul>
+<div class="note">Workshop builds in-page, sir — no files leave your device. The finished deck downloads as an HTML file you can open anywhere.</div>
+</div>
+
+<div class="sysPanel" id="sys-day">
+<h3>🌅 Day — Saner-style</h3>
+<p>Jarvis knows your day, so you don't have to ask. Every morning, he tells you what's overdue and what matters today.</p>
+<div class="row"><button onclick="morningBriefing()">🌅 Brief me</button><button class="secondary" onclick="renderDay()">🔄 Refresh</button></div>
+<div id="dayBrief"></div>
+<h4 style="margin-top:12px">Add a calendar item</h4>
+<div class="row"><input id="dayCalText" placeholder="e.g. Football practice"><input id="dayCalDate" type="date" style="max-width:160px"><button onclick="addDayCal()">Add</button></div>
+<ul id="dayCalList"></ul>
+<div class="note">Day uses your todos, reminders, notes and calendar items saved on this device, sir. Jarvis reads the briefing aloud when you tap Brief me.</div>
+</div>
+</div>
+
 <div class="card">
 <h2>✅ Todo List</h2>
 <div class="progress"><i id="todoProgress" style="width:0%"></i></div>
@@ -204,10 +311,11 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
 <div id="callTranscript"></div>
 <div class="callBtns">
 <button id="micBtn" onclick="toggleMic()">🎤 Talk</button>
+<button onclick="interruptJarvis()" style="background:#d97706">✋ Cut me off</button>
 <button id="speakerBtn" onclick="toggleSpeaker()">🔊 Speaker on</button>
 <button onclick="endCall()" style="background:#dc2626">📵 End Call</button>
 </div>
-<p id="callHint">Tap 🎤 Talk to speak — Jarvis will listen, answer, and speak back. Tap End Call to hang up.</p>
+<p id="callHint">Tap 🎤 Talk to speak — Jarvis will listen, answer, and speak back. Tap ✋ Cut me off any time to stop him mid-sentence and ask something new. Tap End Call to hang up.</p>
 </div>
 <footer>Jarvis — your AI helper. Runs entirely in your browser. Your todos, reminders and notes are saved on this device only.</footer>
 <script>
@@ -321,11 +429,50 @@ if(!sessionStorage.getItem('jarvis_greeted')){addMsg('agent',P().greeting);sessi
 // ---- Call Mode ----
 let inCall=false, callMuted=false, callSeconds=0, callTimerId=null, recog=null, listening=false;
 function pickVoice(){try{if(typeof window==='undefined'||!window.speechSynthesis)return null;const vs=window.speechSynthesis.getVoices()||[];return vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||vs[0]||null;}catch(e){return null;}}
-function speak(text){if(!inCall||callMuted)return;const wv=document.getElementById('callWave');if(wv)wv.classList.add('live');setTimeout(()=>{if(wv&&!listening)wv.classList.remove('live');},2500);try{if(typeof window==='undefined'||!window.speechSynthesis)return;const clean=String(text).replace(/[😊😂😎🤖☀️✨🎓🤵]/g,'');const u=new SpeechSynthesisUtterance(clean);const v=pickVoice();if(v)u.voice=v;u.rate=1;u.pitch=1;window.speechSynthesis.speak(u);}catch(e){}}
+function speak(text){if(!inCall||callMuted)return;const wv=document.getElementById('callWave');if(wv)wv.classList.add('live');setTimeout(()=>{if(wv&&!listening)wv.classList.remove('live');},2500);try{if(typeof window==='undefined'||!window.speechSynthesis)return;const clean=String(text).replace(/[😊😂😎🤖☀️✨🎓🤵]/g,'');const u=new SpeechSynthesisUtterance(clean);const v=pickVoice();if(v)u.voice=v;u.rate=1;u.pitch=1;u.onend=function(){stopBargeIn();};window.speechSynthesis.speak(u);startBargeIn();}catch(e){}}
+// ---- Five Systems: Voice barge-in (interrupt mid-sentence) ----
+let bargeRecog=null,bargeActive=false;
+function startBargeIn(){
+  if(bargeActive||listening)return;
+  const SR=(typeof window!=='undefined')?(window.SpeechRecognition||window.webkitSpeechRecognition):null;
+  if(!SR||!inCall)return;
+  try{
+    bargeRecog=new SR();bargeRecog.lang='en-GB';bargeRecog.interimResults=false;bargeRecog.continuous=true;bargeRecog.maxAlternatives=1;bargeActive=true;
+    bargeRecog.onresult=function(ev){
+      const heard=ev.results[ev.results.length-1][0].transcript;
+      if(heard&&heard.trim().length>1)interruptJarvis(heard);
+    };
+    bargeRecog.onerror=function(){bargeActive=false;};
+    bargeRecog.onend=function(){bargeActive=false;};
+    bargeRecog.start();
+  }catch(e){bargeActive=false;}
+}
+function stopBargeIn(){bargeActive=false;try{if(bargeRecog)bargeRecog.stop();}catch(e){}bargeRecog=null;}
+function interruptJarvis(heard){
+  try{if(typeof window!=='undefined'&&window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+  stopBargeIn();
+  const vs=document.getElementById('voiceStatus');if(vs)vs.textContent='Interrupted, sir — I stopped mid-sentence. Your new question, please.';
+  if(inCall){
+    document.getElementById('callStatus').textContent='Interrupted — listening for your new question';
+    callSay('— interrupted —','agent');
+    if(heard){callSay(heard,'user');addMsg('user',heard);const r=reply(heard);if(r){callSay(r,'agent');addMsg('agent',r);speak(r);}return;}
+    if(!listening)toggleMic();
+  }else if(heard){
+    addMsg('user',heard);const r=reply(heard);if(r)addMsg('agent',r);
+  }else{
+    addMsg('agent',tone('Interrupted, sir — I stopped at once. What is your new question?'));
+  }
+}
+function voiceDemo(){
+  const line='Good day, sir. This is my voice — and you can cut me off any time, mid-sentence, and I will stop and take your new question at once, sir.';
+  addMsg('agent',tone(line));
+  try{if(typeof window!=='undefined'&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(line);const v=pickVoice();if(v)u.voice=v;window.speechSynthesis.speak(u);}else{document.getElementById('voiceStatus').textContent='Speech is not supported in this browser, sir — the demo line is in the chat instead.';}}catch(e){}
+  const vs=document.getElementById('voiceStatus');if(vs)vs.textContent='Demo line spoken, sir. Tap ✋ Cut me off while it plays to stop it.';
+}
 function callSay(text,who){const t=document.getElementById('callTranscript');if(!t)return;const d=document.createElement('div');d.className='cline';d.textContent=(who==='user'?'You: ':'Jarvis: ')+text;t.appendChild(d);t.scrollTop=t.scrollHeight;}
 function fmtCallTime(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
 function startCall(){inCall=true;callMuted=false;callSeconds=0;const sc=document.getElementById('callScreen');sc.style.display='block';document.getElementById('callStatus').textContent='Calling…';document.getElementById('callTimer').textContent='00:00';document.getElementById('callTranscript').innerHTML='';document.getElementById('speakerBtn').textContent='🔊 Speaker on';setTimeout(()=>{if(!inCall)return;document.getElementById('callStatus').textContent='On call';const wv=document.getElementById('callWave');if(wv)wv.classList.add('live');callTimerId=setInterval(()=>{callSeconds++;document.getElementById('callTimer').textContent=fmtCallTime(callSeconds);},1000);const g='Good day, sir. Jarvis here — you are on the line with me now. How may I be of assistance, sir?';callSay(g,'agent');addMsg('agent',g);speak(g);},900);}
-function endCall(){inCall=false;if(callTimerId){clearInterval(callTimerId);callTimerId=null;}try{if(recog){recog.stop();}recog=null;listening=false;}catch(e){}try{if(typeof window!=='undefined'&&window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}const mb=document.getElementById('micBtn');if(mb){if(mb.classList)mb.classList.remove('listening');mb.textContent='🎤 Talk';}const wv2=document.getElementById('callWave');if(wv2)wv2.classList.remove('live');document.getElementById('callScreen').style.display='none';}
+function endCall(){inCall=false;stopBargeIn();if(callTimerId){clearInterval(callTimerId);callTimerId=null;}try{if(recog){recog.stop();}recog=null;listening=false;}catch(e){}try{if(typeof window!=='undefined'&&window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}const mb=document.getElementById('micBtn');if(mb){if(mb.classList)mb.classList.remove('listening');mb.textContent='🎤 Talk';}const wv2=document.getElementById('callWave');if(wv2)wv2.classList.remove('live');document.getElementById('callScreen').style.display='none';}
 function toggleSpeaker(){callMuted=!callMuted;document.getElementById('speakerBtn').textContent=callMuted?'🔇 Speaker off':'🔊 Speaker on';if(callMuted){try{if(typeof window!=='undefined'&&window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}}}
 function toggleMic(){
   if(!inCall)return;
@@ -341,6 +488,186 @@ function toggleMic(){
     recog.start();
   }catch(e){document.getElementById('callHint').textContent='I could not start the microphone, sir — please check microphone permission, or type in the chat instead.';}
 }
+// ---- Five Systems ----
+function showSystem(name,btn){
+  document.querySelectorAll('.sysPanel').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('sys-'+name);if(el)el.classList.add('active');
+  document.querySelectorAll('.sysTabs button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(name==='day')renderDay();
+  if(name==='workshop')renderWorkshop();
+  if(name==='hands')renderActionLog();
+  if(name==='eyes')updateEyeKeyStatus();
+}
+// --- EYES (Gemini-style) ---
+let eyeStream=null,eyeLastImage=null;
+function getGeminiKey(){try{return localStorage.getItem('jarvis_gemini_key')||'';}catch(e){return '';}}
+function updateEyeKeyStatus(){const el=document.getElementById('eyeKeyStatus');if(!el)return;el.textContent=getGeminiKey()?'✅ Gemini key saved on this device — Eyes are on, sir.':'⚠️ No Gemini key yet — Eyes are in demo mode. Add your key above to turn real eyes on.';}
+function saveGeminiKey(){const v=document.getElementById('geminiKey').value.trim();if(!v){updateEyeKeyStatus();return;}try{localStorage.setItem('jarvis_gemini_key',v);}catch(e){}document.getElementById('geminiKey').value='';updateEyeKeyStatus();addMsg('agent',tone('Gemini key saved on this device only, sir. Eyes are on.'));}
+function clearGeminiKey(){try{localStorage.removeItem('jarvis_gemini_key');}catch(e){}updateEyeKeyStatus();addMsg('agent',tone('Gemini key removed, sir. Eyes are back in demo mode.'));}
+function openEyesCamera(){
+  const vid=document.getElementById('eyeVideo');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){document.getElementById('eyeResult').textContent='Camera is not available in this browser, sir — try uploading a photo instead.';return;}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{eyeStream=s;vid.srcObject=s;vid.style.display='block';document.getElementById('eyeResult').textContent='Camera is live, sir. Point it at something and tap Snapshot & describe.';}).catch(e=>{document.getElementById('eyeResult').textContent='I could not open the camera, sir ('+(e&&e.name?e.name:'permission denied')+') — please allow camera access, or upload a photo instead.';});
+}
+function stopEyesCamera(){try{if(eyeStream)eyeStream.getTracks().forEach(t=>t.stop());}catch(e){}eyeStream=null;const vid=document.getElementById('eyeVideo');vid.style.display='none';vid.srcObject=null;}
+function captureEyeImage(){
+  const vid=document.getElementById('eyeVideo');
+  if(vid&&vid.style.display!=='none'&&vid.videoWidth){const c=document.getElementById('eyeCanvas');c.width=vid.videoWidth;c.height=vid.videoHeight;c.getContext('2d').drawImage(vid,0,0);return c.toDataURL('image/jpeg',0.85);}
+  return eyeLastImage;
+}
+function eyesSnapshot(){
+  const img=captureEyeImage();
+  if(!img){document.getElementById('eyeResult').textContent='No photo yet, sir — open the camera first, or upload a photo below.';return;}
+  const pv=document.getElementById('eyePreview');pv.src=img;pv.style.display='block';
+  describeEyes(img,'snapshot');
+}
+function eyesUpload(ev){
+  const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=function(){eyeLastImage=r.result;const pv=document.getElementById('eyePreview');pv.src=r.result;pv.style.display='block';describeEyes(r.result,'photo');};
+  r.readAsDataURL(f);
+}
+function demoEyeDescription(img){
+  try{
+    const c=document.createElement('canvas');const im=new Image();
+    im.onload=function(){
+      c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);
+      let data;try{data=ctx.getImageData(0,0,c.width,c.height).data;}catch(e){data=null;}
+      let bright='unknown';
+      if(data){let sum=0;for(let i=0;i<data.length;i+=4000)sum+=data[i]+data[i+1]+data[i+2];const avg=sum/(data.length/4000*3);bright=avg>150?'bright':avg>80?'medium':'dark';}
+      document.getElementById('eyeResult').textContent='Demo eyes, sir (no Gemini key yet): I can see a photo, '+im.width+' by '+im.height+' pixels, mostly '+bright+'. Add your Gemini key in Settings above and I will describe what is actually in it — and talk you through fixing it, step by step, like the wobbly chair.';
+    };
+    im.src=img;
+  }catch(e){document.getElementById('eyeResult').textContent='Demo eyes, sir (no Gemini key yet): I have your photo, but I need your Gemini key to describe what is in it.';}
+}
+function describeEyes(img,kind){
+  const key=getGeminiKey();
+  const res=document.getElementById('eyeResult');
+  if(!key){demoEyeDescription(img);return;}
+  res.textContent='Eyes are looking, sir… asking Gemini what it sees.';
+  const b64=String(img).split(',')[1]||'';
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'You are Jarvis, a helpful British butler AI. Describe what you see in this image in plain, friendly language. If something looks broken, wobbly or wrong, talk through how to fix it step by step.'},{inline_data:{mime_type:'image/jpeg',data:b64}}]}]})})
+  .then(r=>r.json()).then(j=>{
+    const txt=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts?j.candidates[0].content.parts.map(p=>p.text||'').join(''):'';
+    if(txt){res.textContent='👁️ Jarvis sees: '+txt;addMsg('agent',tone('I can see it, sir. '+txt));}
+    else if(j&&j.error){res.textContent='Gemini said no, sir: '+(j.error.message||'unknown error')+'. Please check your key in Settings.';}
+    else res.textContent='Gemini gave no description, sir. Please try again.';
+  }).catch(e=>{res.textContent='I could not reach Gemini, sir — please check your connection and your key.';});
+}
+// --- HANDS (Muse-style) ---
+let pendingAction=null;
+let actionLog=JSON.parse(localStorage.getItem('jarvis_actions')||'[]');
+function saveActions(){try{localStorage.setItem('jarvis_actions',JSON.stringify(actionLog));}catch(e){}}
+function openAction(kind){
+  const f=document.getElementById('actionForm');
+  document.getElementById('allowBox').style.display='none';pendingAction=null;
+  if(kind==='flight')f.innerHTML='<h4>✈️ Book a flight</h4><div class="row"><input id="actFrom" placeholder="From (e.g. London)"><input id="actTo" placeholder="To (e.g. New York)"></div><div class="row"><input id="actDate" type="date"><input id="actPax" placeholder="Passengers" value="1"></div><div class="row"><button onclick="reviewAction(\'flight\')">Review booking</button></div>';
+  if(kind==='table')f.innerHTML='<h4>🍽️ Book a table</h4><div class="row"><input id="actRest" placeholder="Restaurant"><input id="actParty" placeholder="Party size" value="2"></div><div class="row"><input id="actDate" type="date"><input id="actTime" type="time"></div><div class="row"><button onclick="reviewAction(\'table\')">Review booking</button></div>';
+  if(kind==='food')f.innerHTML='<h4>🍔 Order food</h4><div class="row"><input id="actRest" placeholder="Restaurant / takeaway"><input id="actItem" placeholder="What would you like?"></div><div class="row"><input id="actAddr" placeholder="Delivery address"></div><div class="row"><button onclick="reviewAction(\'food\')">Review order</button></div>';
+}
+function reviewAction(kind){
+  const g=function(id){const el=document.getElementById(id);return el?el.value.trim():'';};
+  let summary='';
+  if(kind==='flight')summary='Flight: '+(g('actFrom')||'?')+' → '+(g('actTo')||'?')+', '+(g('actDate')||'no date')+', '+g('actPax')+' passenger(s).';
+  if(kind==='table')summary='Table at '+(g('actRest')||'?')+', party of '+(g('actParty')||'?')+', '+(g('actDate')||'no date')+' at '+(g('actTime')||'no time')+'.';
+  if(kind==='food')summary='Food order from '+(g('actRest')||'?')+': '+(g('actItem')||'?')+', delivered to '+(g('actAddr')||'?')+'.';
+  pendingAction={kind:kind,summary:summary,time:new Date().toLocaleString()};
+  document.getElementById('allowText').textContent='Jarvis has filled in the form, sir. Allow this? — '+summary;
+  document.getElementById('allowBox').style.display='block';
+  addMsg('agent',tone('I have filled in the form, sir — '+summary+' Shall I go ahead? Please tap Allow or Cancel below.'));
+}
+function allowAction(){
+  if(!pendingAction)return;
+  actionLog.unshift({summary:pendingAction.summary,status:'Allowed — requested',time:pendingAction.time});
+  saveActions();renderActionLog();
+  addMsg('agent',tone('Very good, sir — allowed. I have logged it as requested: '+pendingAction.summary));
+  document.getElementById('allowBox').style.display='none';document.getElementById('actionForm').innerHTML='';pendingAction=null;
+}
+function cancelAction(){
+  if(pendingAction)addMsg('agent',tone('Cancelled, sir — I did nothing. The form is still there if you change your mind.'));
+  document.getElementById('allowBox').style.display='none';pendingAction=null;
+}
+function renderActionLog(){
+  const el=document.getElementById('actionLog');if(!el)return;
+  el.innerHTML=actionLog.map(a=>'<li><span>🤲 '+esc(a.summary)+'<br><small style="color:var(--muted)">'+esc(a.status)+' • '+esc(a.time)+'</small></span></li>').join('')||'<li><span>No actions yet — try booking a flight, a table, or some food above.</span></li>';
+}
+// --- WORKSHOP (Claude-style) ---
+let workshopQueue=JSON.parse(localStorage.getItem('jarvis_workshop')||'[]');
+function saveWorkshop(){try{localStorage.setItem('jarvis_workshop',JSON.stringify(workshopQueue));}catch(e){}}
+function addWorkshopTask(){
+  const t=document.getElementById('wsTask').value.trim();if(!t){addMsg('agent',tone('What shall I build, sir? Type a task first — for example, "make a deck about space".'));return;}
+  const due=document.getElementById('wsDue').value||'08:00';
+  let fileText='';
+  const f=document.getElementById('wsFile');
+  const push=function(){workshopQueue.unshift({task:t,due:due,file:fileText,done:false,added:new Date().toLocaleString()});saveWorkshop();renderWorkshop();document.getElementById('wsTask').value='';addMsg('agent',tone('Task added to the overnight queue, sir: "'+t+'" — due '+due+'. I will build it into a finished deck you can download.'));};
+  if(f&&f.files&&f.files[0]){const r=new FileReader();r.onload=function(){fileText=String(r.result||'').slice(0,4000);push();};r.readAsText(f.files[0]);}
+  else push();
+}
+function buildDeckHTML(item){
+  const topic=esc(item.task);
+  const src=item.file?'<p><b>Source file:</b><br>'+esc(item.file)+'</p>':'';
+  return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+topic+' — Jarvis Deck</title><style>body{font-family:system-ui,sans-serif;max-width:700px;margin:40px auto;padding:20px;line-height:1.6}h1{color:#0284c7}section{border:1px solid #ccc;border-radius:12px;padding:16px;margin:14px 0}</style></head><body><h1>'+topic+'</h1><p>Built overnight by Jarvis — Workshop.</p><section><h2>1. What this is about</h2><p>'+topic+' — the key points, in plain language.</p></section><section><h2>2. The main points</h2><ul><li>Point one: what it is and why it matters.</li><li>Point two: how it works.</li><li>Point three: what to do next.</li></ul></section><section><h2>3. Summary</h2><p>'+topic+' — done, sir. Built by Jarvis Workshop.</p></section>'+src+'<p><small>Built by Jarvis Workshop • '+esc(item.added||'')+'</small></p></body></html>';
+}
+function buildWorkshop(i){
+  const item=workshopQueue[i];if(!item)return;
+  const html=buildDeckHTML(item);
+  const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='jarvis-deck-'+(i+1)+'.html';document.body.appendChild(a);a.click();a.remove();
+  item.done=true;saveWorkshop();renderWorkshop();
+  addMsg('agent',tone('Finished, sir! Your deck is downloading now: "'+item.task+'". It is marked done in the queue.'));
+}
+function renderWorkshop(){
+  const el=document.getElementById('wsQueue');if(!el)return;
+  if(!workshopQueue.length){
+    workshopQueue=[{task:'Make a deck about space',due:'08:00',file:'',done:false,added:'Sample — ready to build'}];
+    saveWorkshop();
+  }
+  el.innerHTML=workshopQueue.map((w,i)=>'<li><span>🛠️ '+esc(w.task)+'<br><small style="color:var(--muted)">Due '+esc(w.due)+' • '+(w.done?'✅ Done — deck built':'🌙 In the overnight queue')+' • '+esc(w.added||'')+'</small></span><button class="small" onclick="buildWorkshop('+i+')">'+(w.done?'⬇️ Download again':'🔨 Build it now')+'</button></li>').join('');
+}
+// --- DAY (Saner-style) ---
+let dayCal=JSON.parse(localStorage.getItem('jarvis_daycal')||'[]');
+function saveDayCal(){try{localStorage.setItem('jarvis_daycal',JSON.stringify(dayCal));}catch(e){}}
+function addDayCal(){
+  const t=document.getElementById('dayCalText').value.trim();const d=document.getElementById('dayCalDate').value;
+  if(!t||!d){addMsg('agent',tone('Please type what it is and pick a date, sir.'));return;}
+  dayCal.push({text:t,date:d});saveDayCal();document.getElementById('dayCalText').value='';renderDay();
+}
+function renderDay(){
+  const el=document.getElementById('dayBrief');if(!el)return;
+  const today=new Date().toISOString().slice(0,10);
+  const overdue=todos.filter(t=>!t.done&&t.due&&t.due<today);
+  const dueToday=todos.filter(t=>!t.done&&t.due===today);
+  const todaysRem=reminders.filter(r=>!r.fired);
+  const todaysCal=dayCal.filter(c=>c.date===today);
+  const upcoming=dayCal.filter(c=>c.date>today).slice(0,5);
+  el.innerHTML='<div class="briefBox"><h4>⚠️ What\'s overdue</h4><div>'+(overdue.length?overdue.map(t=>'• '+esc(t.text)+' (due '+esc(t.due)+')').join('<br>'):'Nothing overdue, sir. Splendid.')+'</div></div>'
+  +'<div class="briefBox"><h4>⭐ What matters today</h4><div>'
+  +(dueToday.length?dueToday.map(t=>'• Todo: '+esc(t.text)).join('<br>'):'')
+  +(todaysRem.length?(dueToday.length?'<br>':'')+todaysRem.map(r=>'• Reminder '+esc(r.time)+': '+esc(r.text)).join('<br>'):'')
+  +(todaysCal.length?((dueToday.length||todaysRem.length)?'<br>':'')+todaysCal.map(c=>'• '+esc(c.text)).join('<br>'):'')
+  +((!dueToday.length&&!todaysRem.length&&!todaysCal.length)?'Nothing on the list for today, sir — a clear day.':'')
+  +'</div></div>'
+  +'<div class="briefBox"><h4>📅 Coming up</h4><div>'+(upcoming.length?upcoming.map(c=>'• '+esc(c.date)+': '+esc(c.text)).join('<br>'):'Nothing coming up yet — add a calendar item below.')+'</div></div>'
+  +'<div class="briefBox"><h4>📝 Notes</h4><div>'+(notes.length?notes.length+' note(s) saved. Latest: '+esc(notes[notes.length-1]):'No notes yet.')+'</div></div>';
+  const cl=document.getElementById('dayCalList');if(cl)cl.innerHTML=dayCal.map((c,i)=>'<li><span>📅 '+esc(c.date)+' — '+esc(c.text)+'</span><button class="small secondary" onclick="delDayCal('+i+')">✕</button></li>').join('')||'<li><span>No calendar items yet.</span></li>';
+}
+function delDayCal(i){dayCal.splice(i,1);saveDayCal();renderDay();}
+function morningBriefing(){
+  renderDay();
+  const today=new Date().toISOString().slice(0,10);
+  const overdue=todos.filter(t=>!t.done&&t.due&&t.due<today);
+  const dueToday=todos.filter(t=>!t.done&&t.due===today);
+  const todaysCal=dayCal.filter(c=>c.date===today);
+  let text='Good morning, sir. Here is your day. ';
+  text+=overdue.length?('Overdue: '+overdue.map(t=>t.text).join(', ')+'. '):'Nothing overdue. ';
+  text+=dueToday.length?('Today: '+dueToday.map(t=>t.text).join(', ')+'. '):'';
+  text+=todaysCal.length?('On your calendar: '+todaysCal.map(c=>c.text).join(', ')+'. '):'';
+  text+='You have '+reminders.length+' reminder(s) and '+notes.length+' note(s). Have a splendid day, sir.';
+  addMsg('agent',tone(text));
+  try{if(typeof window!=='undefined'&&window.speechSynthesis){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v)u.voice=v;window.speechSynthesis.speak(u);}}catch(e){}
+}
+renderWorkshop();renderActionLog();renderDay();updateEyeKeyStatus();
 setInterval(checkReminders,10000);checkReminders();
 </script>
 </body>
