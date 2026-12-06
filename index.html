@@ -124,6 +124,52 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 @media(max-width:860px){.hud{grid-template-columns:1fr}.coreWrap{width:160px;height:160px}#chatBox{height:300px}}
 @media(max-width:520px){header h1{font-size:1.5rem}#chatBox{height:280px}.pers button{flex:1 1 45%}main{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Iron Man HUD restyle (from Jordan's image) ===== */
+body{background:#010409;background-image:linear-gradient(rgba(0,212,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.06) 1px,transparent 1px),linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.hudbar{background:rgba(1,8,18,.92);border-bottom:1px solid rgba(0,212,255,.45);color:#9beaff}
+.hudbar .brand{color:#19e3ff;text-shadow:0 0 12px #00d4ff}
+header{background:linear-gradient(180deg,#02101f,#010409);border-bottom:1px solid rgba(0,212,255,.35)}
+header h1{color:#eafcff;text-shadow:0 0 18px #00d4ff;letter-spacing:.08em}
+header p{color:#9beaff}
+.topbar button{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.55);color:#c8f6ff}
+.card{background:linear-gradient(180deg,rgba(0,212,255,.10),rgba(0,212,255,.03)),#03101f;border:1px solid rgba(0,212,255,.5);border-radius:0;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);box-shadow:0 0 18px rgba(0,212,255,.18),inset 0 0 24px rgba(0,212,255,.06)}
+.card h2,.card h3{color:#19e3ff;text-shadow:0 0 10px rgba(0,212,255,.7);letter-spacing:.04em}
+.card h4{color:#9beaff}
+/* HUD deck */
+.hudDeck{display:grid;grid-template-columns:280px 1fr 280px;gap:14px;margin-bottom:16px}
+.hudPanel{background:linear-gradient(180deg,rgba(0,212,255,.10),rgba(0,212,255,.02)),#03101f;border:1px solid rgba(0,212,255,.5);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);padding:14px;box-shadow:0 0 18px rgba(0,212,255,.15)}
+.hudPanel h3{color:#19e3ff;font-size:.85rem;letter-spacing:.15em;margin-bottom:8px;text-shadow:0 0 10px rgba(0,212,255,.7)}
+.gaugeBox{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid rgba(0,212,255,.35);background:rgba(0,212,255,.05);margin-bottom:12px}
+.gaugeVal{font-size:2rem;font-weight:800;color:#eafcff;text-shadow:0 0 14px #00d4ff;font-variant-numeric:tabular-nums}
+.gaugeVal small{font-size:.85rem;color:#9beaff}
+.gaugeLbl{font-size:.75rem;color:#9beaff;letter-spacing:.1em}
+.coreCol{text-align:center;position:relative}
+.helmetSvg{width:150px;height:130px;margin:0 auto -18px;display:block;filter:drop-shadow(0 0 10px rgba(0,212,255,.8))}
+.coreBig{position:relative;width:300px;height:300px;margin:0 auto;cursor:pointer}
+.coreBig .coreRing{inset:0}
+.coreBig .coreRing2{inset:16px}
+.coreBig .core{inset:52px;font-size:3.2rem}
+.coreBig .coreInner{position:absolute;inset:78px;border-radius:50%;background:radial-gradient(circle,#000 55%,rgba(0,212,255,.15) 100%);border:1px solid rgba(0,212,255,.4)}
+.jarvisArc{width:300px;margin:-6px auto 0;display:block}
+.jarvisArc text{fill:#19e3ff;font-weight:800;letter-spacing:6px;font-size:26px;text-shadow:0 0 12px #00d4ff;font-family:system-ui,sans-serif}
+.sysOk{font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:.08em;text-shadow:0 0 12px #00d4ff;margin-top:8px}
+.radarRow{display:flex;gap:12px;justify-content:center;margin-top:10px}
+.radar{width:74px;height:74px;border-radius:50%;border:1px solid rgba(0,212,255,.5);position:relative;overflow:hidden;background:radial-gradient(circle,rgba(0,212,255,.12),transparent 70%)}
+.radar::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(0,212,255,.7),transparent 90deg);animation:spin 3s linear infinite}
+.radar::after{content:'';position:absolute;inset:22px;border-radius:50%;border:1px solid rgba(0,212,255,.4)}
+.codePanel{font-family:ui-monospace,Menlo,monospace;font-size:.68rem;line-height:1.5;color:#7ee7ff;height:110px;overflow:hidden;position:relative}
+.codePanel .codeScroll{animation:codeUp 14s linear infinite}
+@keyframes codeUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.atomSvg{width:100%;height:120px}
+.triSvg{width:100%;height:110px}
+.amberGauge{color:#fbbf24}
+.amberGauge .gaugeVal{color:#fde68a;text-shadow:0 0 14px #f59e0b}
+/* Five Systems: ALL visible at once, no tabs */
+.sysTabs{display:none!important}
+.sysPanel{display:block!important;margin-bottom:14px;border:1px solid rgba(0,212,255,.35);background:rgba(0,212,255,.04);padding:14px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.sysPanel h3{color:#19e3ff;text-shadow:0 0 10px rgba(0,212,255,.7)}
+@media(max-width:860px){.hudDeck{grid-template-columns:1fr}.coreBig{width:260px;height:260px}.coreBig .core{inset:46px}.jarvisArc{width:260px}}
 </style>
 </head>
 <body>
@@ -150,10 +196,34 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 <main>
 <div id="banner"></div>
 
-<section class="hud" aria-label="Jarvis HUD">
-<div class="card hudCore">
-<h2>⚡ Stark Core</h2>
-<div class="coreWrap"><div class="coreRing"></div><div class="coreRing2"></div><div class="core" title="Arc reactor">🤵</div></div>
+<section class="hudDeck" aria-label="Jarvis HUD">
+<div class="hudPanel">
+<h3>◈ SYSTEMS</h3>
+<div class="gaugeBox">
+<svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(0,212,255,.25)" stroke-width="6"/><circle id="gaugeTimeDial" cx="43" cy="43" r="36" fill="none" stroke="#19e3ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="150" transform="rotate(-90 43 43)"/><circle cx="43" cy="43" r="26" fill="none" stroke="rgba(251,191,36,.7)" stroke-width="2" stroke-dasharray="4 6"/></svg>
+<div><div class="gaugeVal"><span id="gaugeTime">19</span><small>'</small></div><div class="gaugeLbl">TIME DIAL<br>LOCAL MIN</div></div>
+</div>
+<div class="gaugeBox">
+<svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(0,212,255,.25)" stroke-width="6"/><circle id="gaugeTempDial" cx="43" cy="43" r="36" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="40" transform="rotate(-90 43 43)"/><circle cx="43" cy="43" r="26" fill="none" stroke="#19e3ff" stroke-width="2" stroke-dasharray="4 6"/></svg>
+<div><div class="gaugeVal"><span id="gaugeTemp">82</span><small>°</small></div><div class="gaugeLbl">CORE TEMP<br>SYSTEM LOAD</div></div>
+</div>
+<p style="color:#9beaff;font-size:.75rem">RGBA 2547 &nbsp; TGT 42 &nbsp; 00H</p>
+</div>
+
+<div class="hudPanel coreCol">
+<svg class="helmetSvg" viewBox="0 0 150 130" aria-label="Iron Man style helmet line art">
+<path d="M45 18 L105 18 L118 38 L118 78 L104 104 L96 104 L92 88 L58 88 L54 104 L46 104 L32 78 L32 38 Z" fill="rgba(0,212,255,.08)" stroke="#19e3ff" stroke-width="2.5"/>
+<path d="M62 18 L62 34 L88 34 L88 18" fill="none" stroke="#19e3ff" stroke-width="2"/>
+<path d="M40 52 L70 52 L70 60 L40 60 Z" fill="#eafcff" stroke="#19e3ff" stroke-width="1.5"/>
+<path d="M80 52 L110 52 L110 60 L80 60 Z" fill="#eafcff" stroke="#19e3ff" stroke-width="1.5"/>
+<path d="M58 88 L75 78 L92 88" fill="none" stroke="#19e3ff" stroke-width="2"/>
+<path d="M32 78 L46 104 M118 78 L104 104" fill="none" stroke="#19e3ff" stroke-width="1.5" opacity=".6"/>
+</svg>
+<div class="coreBig" onclick="startCall()" title="Tap the core to call Jarvis">
+<div class="coreRing"></div><div class="coreRing2"></div>
+<div class="core">🤵</div><div class="coreInner"></div>
+</div>
+<svg class="jarvisArc" viewBox="0 0 300 60"><defs><path id="arcPath" d="M20,8 A140,140 0 0,0 280,8"/></defs><text><textPath href="#arcPath" startOffset="50%" text-anchor="middle">J.A.R.V.I.S</textPath></text></svg>
 <div class="hudGreet" id="hudGreet">Good day, sir.</div>
 <div class="sysGrid">
 <div class="sysCell">Power<b id="sysPower">98%</b><div class="sysBar"><i id="sysPowerBar" style="width:98%"></i></div></div>
@@ -161,8 +231,38 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 <div class="sysCell">Suit<b>Mark VII</b><span style="color:#4ade80">Ready, sir</span></div>
 <div class="sysCell">Tasks<b id="sysTasks">0 done</b><span id="sysTasksSub" style="color:var(--muted)">0 total</span></div>
 </div>
-<p style="color:var(--muted);font-size:.8rem;margin-top:10px">HUD readouts are Jarvis systems (simulated), not real device data, sir.</p>
+<p style="color:var(--muted);font-size:.8rem;margin-top:10px">Tap the core to call Jarvis. HUD readouts are Jarvis systems (simulated), not real device data, sir.</p>
 </div>
+
+<div class="hudPanel">
+<h3>◈ REACTOR</h3>
+<svg class="atomSvg" viewBox="0 0 240 120"><circle cx="120" cy="60" r="10" fill="#19e3ff"/><ellipse cx="120" cy="60" rx="100" ry="34" fill="none" stroke="#19e3ff" stroke-width="1.5" transform="rotate(-25 120 60)"/><ellipse cx="120" cy="60" rx="100" ry="34" fill="none" stroke="#19e3ff" stroke-width="1.5" transform="rotate(25 120 60)"/><ellipse cx="120" cy="60" rx="100" ry="34" fill="none" stroke="#19e3ff" stroke-width="1.5" transform="rotate(90 120 60)"/><circle cx="200" cy="30" r="4" fill="#eafcff"/><circle cx="45" cy="85" r="4" fill="#eafcff"/></svg>
+<svg class="triSvg" viewBox="0 0 240 110"><path d="M120 12 L205 92 L35 92 Z" fill="rgba(0,212,255,.10)" stroke="#19e3ff" stroke-width="2.5"/><path d="M120 34 L175 82 L65 82 Z" fill="none" stroke="#19e3ff" stroke-width="1.5"/><path d="M120 48 L148 76 L92 76 Z" fill="#19e3ff" opacity=".85"/></svg>
+<p style="color:#eafcff;font-size:.95rem">⑥ &nbsp; <b>E45</b> <span style="color:#9beaff">found</span></p>
+<div class="codePanel"><div class="codeScroll">const jarvis = new Jarvis();<br>jarvis.systems.online = true;<br>core.power = 98%;<br>suit.mark = "VII";<br>voice.listen(); eyes.see();<br>hands.allow(); workshop.build();<br>day.brief();<br>const jarvis = new Jarvis();<br>jarvis.systems.online = true;<br>core.power = 98%;<br>suit.mark = "VII";<br>voice.listen(); eyes.see();<br>hands.allow(); workshop.build();<br>day.brief();</div></div>
+</div>
+
+<div class="hudPanel">
+<h3>◈ SCAN</h3>
+<div class="radarRow"><div class="radar"></div><div class="radar" style="animation-delay:.5s"></div></div>
+<div class="sysOk">ALL SYSTEMS OK</div>
+<p style="color:#9beaff;font-size:.8rem;margin-top:6px">EYE · IRIS MATCHED — 100%</p>
+</div>
+<div class="hudPanel">
+<h3>◈ POWER CELLS</h3>
+<div style="display:flex;gap:8px;align-items:flex-end;height:70px">
+<div style="width:22px;height:60px;background:#f59e0b"></div><div style="width:22px;height:44px;background:#f59e0b;opacity:.7"></div><div style="width:22px;height:52px;background:#38bdf8"></div><div style="width:22px;height:30px;background:#38bdf8;opacity:.6"></div><div style="width:22px;height:66px;background:#38bdf8"></div>
+</div>
+<p style="color:#9beaff;font-size:.8rem;margin-top:8px">ARC REACTOR — CHARGE 98%</p>
+</div>
+<div class="hudPanel amberGauge">
+<h3>◈ OUTPUT</h3>
+<div class="gaugeBox" style="margin-bottom:0">
+<svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(251,191,36,.25)" stroke-width="6"/><circle cx="43" cy="43" r="36" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" stroke-dasharray="170 226" transform="rotate(-90 43 43)"/><circle cx="43" cy="43" r="26" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 6"/></svg>
+<div><div class="gaugeVal">75<small>%</small></div><div class="gaugeLbl">REACTOR<br>OUTPUT</div></div>
+</div>
+</div>
+</section>
 
 <div class="card">
 <h2>🎭 Choose your agent's personality</h2>
@@ -172,8 +272,6 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 <div><div id="agentName">Jarvis</div><div id="agentTag">Friendly and always happy to help</div></div>
 </div>
 </div>
-</section>
-
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin-bottom:0">💬 Chat with <span id="chatName">Jarvis</span></h2><button class="secondary" onclick="newChat()" style="padding:8px 14px">＋ New Chat</button></div>
 <div id="chatBox"></div>
@@ -193,14 +291,6 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 <div class="card" id="fiveSystems">
 <h2>🌟 Five Systems — One Jarvis</h2>
 <p style="color:var(--muted);margin-bottom:12px">ChatGPT talks. Gemini sees. Muse books. Claude builds. Saner knows your day. Five AIs, one Jarvis.</p>
-<div class="sysTabs" role="tablist">
-<button class="active" onclick="showSystem('voice',this)">🎙️ Voice</button>
-<button onclick="showSystem('eyes',this)">👁️ Eyes</button>
-<button onclick="showSystem('hands',this)">🤲 Hands</button>
-<button onclick="showSystem('workshop',this)">🛠️ Workshop</button>
-<button onclick="showSystem('day',this)">🌅 Day</button>
-</div>
-
 <div class="sysPanel active" id="sys-voice">
 <h3>🎙️ Voice — ChatGPT-style</h3>
 <p>Jarvis talks, and you can cut him off mid-sentence — just like Tony does. Tap Interrupt, or speak while he is talking, and he stops and takes your new question.</p>
@@ -213,7 +303,7 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 <div class="note">Voice uses your browser's speech — Jarvis speaks back, and listens when you tap 🎤 Talk in Call Mode. Speaking while Jarvis talks is barge-in: he stops at once.</div>
 </div>
 
-<div class="sysPanel" id="sys-eyes">
+<div class="sysPanel active" id="sys-eyes">
 <h3>👁️ Eyes — Gemini-style</h3>
 <p>Point your phone at something — a wobbly chair, a broken toy, anything — and Jarvis sees it and talks you through the fix.</p>
 <div class="row">
@@ -232,7 +322,7 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 <div class="note">Your Gemini key is saved ONLY in this browser (localStorage, on your device). It is never sent to GitHub or to Jarvis's page — it goes straight from your browser to Google's Gemini API, and only when you ask Eyes to describe something. Without a key, Eyes runs in demo mode and describes only the photo's size and brightness.</div>
 </div>
 
-<div class="sysPanel" id="sys-hands">
+<div class="sysPanel active" id="sys-hands">
 <h3>🤲 Hands — Muse-style</h3>
 <p>Jarvis does the form-filling for you — then stops and asks: allow? Nothing is ever done without your say-so, sir.</p>
 <div class="actionGrid">
@@ -257,7 +347,7 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 <div class="note">Hands is a demo in this page, sir — Jarvis fills the form and asks Allow, but a real booking needs the real booking site. Tap Allow and Jarvis logs it as requested.</div>
 </div>
 
-<div class="sysPanel" id="sys-workshop">
+<div class="sysPanel active" id="sys-workshop">
 <h3>🛠️ Workshop — Claude-style</h3>
 <p>Give Jarvis a task before bed, and wake up to a finished deck. Add a task to the overnight queue — Jarvis builds it into a downloadable deck/document, right here in the page.</p>
 <div class="row"><textarea id="wsTask" rows="2" placeholder="Task, e.g. make a deck about space"></textarea></div>
@@ -267,7 +357,7 @@ html[data-theme="dark"] .allowBox{background:#78350f;color:#fef3c7}
 <div class="note">Workshop builds in-page, sir — no files leave your device. The finished deck downloads as an HTML file you can open anywhere.</div>
 </div>
 
-<div class="sysPanel" id="sys-day">
+<div class="sysPanel active" id="sys-day">
 <h3>🌅 Day — Saner-style</h3>
 <p>Jarvis knows your day, so you don't have to ask. Every morning, he tells you what's overdue and what matters today.</p>
 <div class="row"><button onclick="morningBriefing()">🌅 Brief me</button><button class="secondary" onclick="renderDay()">🔄 Refresh</button></div>
@@ -669,6 +759,21 @@ function morningBriefing(){
 }
 renderWorkshop();renderActionLog();renderDay();updateEyeKeyStatus();
 setInterval(checkReminders,10000);checkReminders();
+</script>
+
+<script>
+// HUD live gauges (Iron Man HUD restyle): time dial follows the clock, temp dial follows system load
+(function(){
+  function upd(){
+    var n=new Date();
+    var gt=document.getElementById('gaugeTime'); if(gt) gt.textContent=String(n.getMinutes()).padStart(2,'0');
+    var gd=document.getElementById('gaugeTimeDial'); if(gd) gd.style.strokeDashoffset=String(226*(1-n.getMinutes()/60));
+    var temp=78+Math.floor(Math.random()*9);
+    var tp=document.getElementById('gaugeTemp'); if(tp) tp.textContent=temp;
+    var td=document.getElementById('gaugeTempDial'); if(td) td.style.strokeDashoffset=String(226*(1-(temp-60)/40));
+  }
+  upd(); setInterval(upd,5000);
+})();
 </script>
 </body>
 </html>
